@@ -1,0 +1,363 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+background:linear-gradient(180deg,#050816,#0d1b3d,#3b0f58,#ff4d88);
+    overflow:hidden;
+    color:white;
+}
+
+.main{
+    width:90%;
+    max-width:450px;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    color:#fff;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    border:1px solid rgba(255,255,255,.25);
+    animation:popup .8s;
+}
+
+h1{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#fff8a6;
+    margin-bottom:20px;
+}
+
+.text{
+    font-size:18px;
+    line-height:1.8;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#fff;
+    color:#ff2d75;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px white;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+@keyframes fly{
+
+0%{
+transform:translateY(0);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+/* ---------- New Pages ---------- */
+
+.letter,
+.final{
+display:none;
+width:90%;
+max-width:700px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(18px);
+padding:35px;
+border-radius:25px;
+text-align:center;
+color:white;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+animation:popup .8s;
+}
+
+.letter h1,
+.final h1{
+
+margin-bottom:20px;
+
+}
+
+#typing{
+
+font-size:20px;
+
+line-height:1.9;
+
+min-height:250px;
+
+}
+
+.letter button,
+.final button{
+
+margin-top:25px;
+
+}
+
+/* Floating Flowers */
+
+.flower{
+position:fixed;
+top:-50px;
+font-size:25px;
+pointer-events:none;
+animation:flowerFall linear forwards;
+z-index:1;
+}
+
+@keyframes flowerFall{
+
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+
+
+.sparkle{
+position:fixed;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+
+0%,100%{
+opacity:.2;
+transform:scale(.6);
+}
+
+50%{
+opacity:1;
+transform:scale(1.5);
+}
+
+}
+.firework{
+position:fixed;
+font-size:30px;
+pointer-events:none;
+animation:boom 1.8s linear forwards;
+z-index:9999;
+}
+
+@keyframes boom{
+
+0%{
+transform:scale(.2);
+opacity:1;
+}
+
+100%{
+transform:scale(3);
+opacity:0;
+
+}
+
+}
+/* ========================= */
+/* Premium Gift Box */
+/* ========================= */
+
+.gift-box{
+    width:140px;
+    height:140px;
+    margin:30px auto;
+    cursor:pointer;
+    position:relative;
+    animation:giftFloat 2s ease-in-out infinite;
+}
+
+.gift-body{
+    width:140px;
+    height:100px;
+    background:linear-gradient(45deg,#ff2d75,#ff6fa5);
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:60px;
+    box-shadow:0 0 30px rgba(255,255,255,.4);
+}
+
+.gift-lid{
+    width:150px;
+    height:30px;
+    background:#ff8fb8;
+    position:absolute;
+    top:-20px;
+    left:-5px;
+    border-radius:10px;
+}
+
+.gift-text{
+    text-align:center;
+    color:white;
+    font-size:20px;
+    margin-top:15px;
+    animation:blink 1.5s infinite;
+}
+
+@keyframes giftFloat{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+}
+
+@keyframes blink{
+
+0%,100%{
+opacity:1;
+}
+
+50%{
+opacity:.4;
+}
+
+}
+
+.gift-box:hover{
+
+transform:scale(1.08);
+
+transition:.3s;
+
+}
+/* Gift Open Animation */
+
+.gift-box.open .gift-lid{
+    transform:rotate(-35deg) translateY(-35px);
+    transition:1s;
+    transform-origin:left bottom;
+}
+
+.gift-box.open .gift-body{
+    box-shadow:0 0 80px gold,
+               0 0 150px #fff7b2;
+    transition:1s;
+}
+/* ========================= */
+/* Floating Balloons */
+/* ========================= */
+
+.balloon{
+    position:fixed;
+    bottom:-120px;
+    font-size:45px;
+    pointer-events:none;
+    animation:balloonFly linear forwards;
+    z-index:2;
+}
+
+@keyframes balloonFly{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+/* Premium Popup */
+
+.popup{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.7);
+
+justify-content:center;
+
+align-items:center;
+
+z-index:99999;
+
+}
+
+.popup-box{
+
+width:90%;
+max-width:500px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(20px);
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+color:white;
+
+box-shadow:0 0 30px rgba(255,255,255,.3);
+
+animation:popup .5s;
+
+}
